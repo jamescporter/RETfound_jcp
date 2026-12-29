@@ -8,6 +8,14 @@ For the authoritative upstream implementation, model-weight links, citation and 
 
 The notes below are adapted from the upstream README. The maintainer contacts and installation commands refer to the original project.
 
+### Local historical utilities and environment
+
+The local `requirements.txt` is a historical environment snapshot, not an installation contract for every script in this copy. In particular, it pins PyTorch 1.8.1, whereas [`scripts/RETfound_Feature_jcp.py`](scripts/RETfound_Feature_jcp.py) calls `torch.compile`, an API from a newer PyTorch generation. Do not upgrade the old environment or regenerate features merely to reconcile this documentation: verify the environment/checkpoint and intended workflow separately if reuse is needed.
+
+[`preprocessing_imgs/per_dir_v2/runv2.bat`](preprocessing_imgs/per_dir_v2/runv2.bat) is a historical Windows workstation launcher with local interpreter/data paths. Its workers are launched asynchronously; the final console message is not confirmation that they have completed successfully. The historical source is retained for provenance, not a validated unattended workflow.
+
+For installing the separately distributed package, see [Unofficial_RETFound_pip](https://github.com/jamescporter/Unofficial_RETFound_pip); do not conflate that released interface with this research checkout.
+
 ---
 
 ## Retained upstream README
