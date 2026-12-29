@@ -4,6 +4,8 @@ rem This batch file runs 9 Python scripts in parallel, each using 2 threads and 
 set PYTHON_PATH=C:\Users\jcp\AppData\Local\Programs\Python\Python39\python.exe
 set SCRIPT_PATH=C:\Users\jcp\PycharmProjects\RETFound_MAE_JCP\preprocessing_imgs\per_dir_v2\img_stats_parallel_v2.py
 
+rem Historical workstation example; these start calls launch asynchronous workers.
+rem The final echo is not evidence of completed processing. Review worker results separately.
 rem Affinity masks for optimized CPU usage (leaving the first two threads unused)
 start "Processing 101-120k" /affinity 0xC cmd /k ""%PYTHON_PATH%" "%SCRIPT_PATH%" "D:\2024_PHD-DATA_CFP-imgs_cropped\101-120k_240129-1215""
 start "Processing 121-140k" /affinity 0x30 cmd /k ""%PYTHON_PATH%" "%SCRIPT_PATH%" "D:\2024_PHD-DATA_CFP-imgs_cropped\121-140k_240129-2346""
